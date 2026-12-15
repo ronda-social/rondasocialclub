@@ -7,47 +7,49 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+ 
   <style>
-   :root {
-  --bg-cream: #FAF3E3;
-  --navy-deep: #102542;
-  ----navy-card: rgba(122, 28, 36, 0.92);
-  --navy-border: rgba(212, 162, 62, 0.35);
-  --copper: #D4A23E;
-  --copper-glow: #F4B942;
-  --copper-bright: #7A1C24;
-  --cream: #FAF3E3;
-  --cream-muted: #D8CEBE;
-  --text-white: #FFFFFF;
-  --accent-green: #25D366;
-  --accent-ig: #E1306C;
+ /* === ÜST UYARI YAZISI VE AYDINLIK KUTUCUK AYARI === */
+body > div:first-of-type, .hint-text, .cosmic-hint, [class*="hint"], [class*="touch"] {
+  color: #102542 !important;
+  font-weight: 600 !important;
+  opacity: 0.95 !important;
 }
 
-  
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-   
-:root {
-  --bg-dark: #FAF3E3;
-  ----navy-card: rgba(122, 28, 36, 0.92);
-  --navy-card: rgba(16, 37, 66, 0.94);
-  --navy-border: rgba(212, 162, 62, 0.55);
-  --copper: #D4A23E;
-  --copper-glow: #F4B942;
-  --copper-bright: #7A1C24;
-  --cream: #102542;
-  --cream-muted: #4A5568;
-  --text-white: #FFFFFF;
-  --accent-green: #25D366;
-  --accent-ig: #E1306C;
+.link-card {
+  background: linear-gradient(135deg, #FFFDF7 0%, #F4E3C1 100%) !important;
+  border: 2px solid #D4A23E !important;
+  color: #102542 !important;
+  box-shadow: 0 6px 18px rgba(16, 37, 66, 0.10) !important;
 }
+
+.link-card .card-title {
+  color: #102542 !important;
+  font-weight: 800 !important;
+}
+
+.link-card .card-desc {
+  color: #5C2328 !important;
+  font-weight: 500 !important;
+}
+
+.link-card .card-icon {
+  background: rgba(212, 162, 62, 0.20) !important;
+  border: 1.5px solid #D4A23E !important;
+  color: #7A1C24 !important;
+}
+
+.link-card.primary-event {
+  background: linear-gradient(135deg, #FFF9EC 0%, #F2D8A7 100%) !important;
+  border: 2px solid #7A1C24 !important;
+}
+
+.link-card:hover {
+  transform: translateY(-2px);
+  border-color: #7A1C24 !important;
+  box-shadow: 0 10px 22px rgba(122, 28, 36, 0.18) !important;
+}
+
 
 body {
   background-color: var(--bg-dark);
