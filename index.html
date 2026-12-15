@@ -412,11 +412,6 @@ hr, .divider {
     <h2 class="brand-subtitle">SOCIAL CLUB</h2>
     <p class="brand-bio">İzmir'in Kültür, Sosyalleşme ve İngilizce Konuşma Topluluğu</p>
 
-    <div class="status-badge">
-      <span class="status-pulse-dot"></span>
-      <span>Bu Pazar Seansı Açık • Kontenjan Sınırlı</span>
-    </div>
-
     <div class="links-stack">
       
       <!-- 1. Rezervasyon Kartı -->
@@ -1093,8 +1088,42 @@ hr, .divider {
       window.closeGameNightModal();
     }
   };
+
 </script>
-  
+<style>
+  /* === TÜM AÇILIR PENCERELERİ (MODAL) AYDINLIK KREM YAP === */
+[class*="modal-content"], [class*="modal-box"], [class*="modal-card"], [id*="Modal"] > div, [id*="modal"] > div {
+  background: #FAF3E3 !important;
+  border: 2px solid #D4A23E !important;
+  color: #102542 !important;
+  box-shadow: 0 15px 35px rgba(16, 37, 66, 0.25) !important;
+}
+
+/* Pencere İçi Başlıklar ve Kapatma Butonu */
+[id*="Modal"] h2, [id*="Modal"] h3, [id*="modal"] h2, [id*="modal"] h3, [class*="modal-title"] {
+  color: #7A1C24 !important;
+}
+
+[id*="Modal"] p, [id*="Modal"] label, [id*="Modal"] span, [id*="modal"] p, [id*="modal"] label, [id*="modal"] span {
+  color: #102542 !important;
+}
+
+/* Form Kutucukları (İsim, Telefon, Seviye Seçimi) */
+[id*="Modal"] input, [id*="Modal"] select, [id*="Modal"] textarea,
+[id*="modal"] input, [id*="modal"] select, [id*="modal"] textarea {
+  background: #FFFFFF !important;
+  border: 1.5px solid #D4A23E !important;
+  color: #102542 !important;
+}
+
+/* Pencere İçi Gönder / Onay Butonları (Asil Bordo & Beyaz Yazı) */
+[id*="Modal"] button[type="submit"], [id*="Modal"] .btn-primary, [id*="Modal"] .submit-btn,
+[id*="modal"] button[type="submit"], [id*="modal"] .btn-primary, [id*="modal"] .submit-btn {
+  background: linear-gradient(135deg, #7A1C24 0%, #96252F 100%) !important;
+  border: 1.5px solid #D4A23E !important;
+  color: #FFFFFF !important;
+}
+
 <style>
 .link-card, a.link-card, div.link-card, [class*="link-card"] {
   background: linear-gradient(135deg, #FFFDF7 0%, #F4E3C1 100%) !important;
@@ -1120,5 +1149,6 @@ hr, .divider {
   border: 2px solid #7A1C24 !important;
 }
 </style>
+  
 </body>
 </html>
