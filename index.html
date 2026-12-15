@@ -239,15 +239,7 @@ hr, .divider {
   </div>
 </a>
 
-    <!-- RONDA OYUN GECESİ REZERVASYON KUTUCUĞU -->
-<div onclick="openGameNightModal()" class="link-card" style="cursor: pointer; display: block; text-decoration: none; background: linear-gradient(135deg, #7A1C24 0%, #96252F 100%) !important; border: 1.5px solid #D4A23E !important; border-radius: 16px; padding: 16px 20px; margin-bottom: 14px; color: #FFFFFF !important; box-shadow: 0 6px 18px rgba(122, 28, 36, 0.22) !important;">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-    <span style="font-size: 1.05rem; font-weight: 700; color: #FFFFFF !important;">🎲 Ronda Oyun Gecesi Rezervasyon</span>
-    <span style="background: #D4A23E !important; color: #102542 !important; font-size: 0.8rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; border: 1px solid #7A1C24;">400 ₺</span>
-  </div>
-  <div style="font-size: 0.88rem; color: #FAF3E3 !important; opacity: 0.95; line-height: 1.4;">
-    19.30 - 21.30 • Çay, Kahve Atıştırmalıklar Dahil :)
-  </div>
+   
 </div>
 <!-- 1. RONDA SPEAKING CLUB REZERVASYON KUTUCUĞU -->
 <div onclick="openSpeakingModal()" class="link-card" style="cursor: pointer; display: block; text-decoration: none; background: linear-gradient(135deg, #7A1C24 0%, #96252F 100%) !important; border: 1.5px solid #D4A23E !important; border-radius: 16px; padding: 16px 20px; margin-bottom: 14px; color: #FFFFFF !important; box-shadow: 0 6px 18px rgba(122, 28, 36, 0.22) !important;">
@@ -260,8 +252,8 @@ hr, .divider {
   </div>
 </div>
 
-<!-- 2. RONDA OYUN GECESİ REZERVASYON KUTUCUĞU -->
-<div onclick="openGameNightModal()" class="link-card" style="cursor: pointer; display: block; text-decoration: none; background: linear-gradient(135deg, #7A1C24 0%, #96252F 100%) !important; border: 1.5px solid #D4A23E !important; border-radius: 16px; padding: 16px 20px; margin-bottom: 14px; color: #FFFFFF !important; box-shadow: 0 6px 18px rgba(122, 28, 36, 0.22) !important;">
+<!-- RONDA OYUN GECESİ REZERVASYON KUTUCUĞU -->
+<div onclick="openGameNightModal()" style="cursor: pointer; display: block; text-decoration: none; background: linear-gradient(135deg, #7A1C24 0%, #96252F 100%) !important; border: 1.5px solid #D4A23E !important; border-radius: 16px; padding: 16px 20px; margin-top: 14px; margin-bottom: 14px; color: #FFFFFF !important; box-shadow: 0 6px 18px rgba(122, 28, 36, 0.22) !important;">
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
     <span style="font-size: 1.05rem; font-weight: 700; color: #FFFFFF !important;">🎲 Ronda Oyun Gecesi Rezervasyon</span>
     <span style="background: #D4A23E !important; color: #102542 !important; font-size: 0.8rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; border: 1px solid #7A1C24;">400 ₺</span>
@@ -269,6 +261,73 @@ hr, .divider {
   <div style="font-size: 0.88rem; color: #FAF3E3 !important; opacity: 0.95; line-height: 1.4;">
     19.30 - 21.30 • Çay, Kahve Atıştırmalıklar Dahil :)
   </div>
+</div>
+<!-- OYUN GECESİ REZERVASYON PENCERESİ -->
+<div id="gameNightModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(16, 37, 66, 0.85); backdrop-filter: blur(5px); z-index: 99999; align-items: center; justify-content: center; padding: 16px;">
+  <div style="background: #102542; border: 1.5px solid #D4A23E; border-radius: 20px; width: 100%; max-width: 420px; padding: 24px 20px; position: relative; box-shadow: 0 15px 35px rgba(0,0,0,0.45); color: #FAF3E3; text-align: left;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+      <div style="font-size: 1.25rem; font-weight: 700; color: #F4B942;">🎲 Oyun Gecesi Rezervasyon</div>
+      <button type="button" onclick="closeGameNightModal()" style="background: none; border: none; color: #D8CEBE; font-size: 1.6rem; cursor: pointer; line-height: 1;">&times;</button>
+    </div>
+
+    <p style="font-size: 0.88rem; color: #D8CEBE; line-height: 1.45; margin-bottom: 18px;">
+      Bilgilerini doldur. Butona bastığında mesajın <strong style="color: #FFFFFF;">panoya kopyalanacak</strong> ve Instagram DM ekranı açılacaktır!
+    </p>
+
+    <div style="margin-bottom: 14px;">
+      <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #FAF3E3; margin-bottom: 6px;">Adın Soyadın:</label>
+      <input type="text" id="gnName" placeholder="Örn: Deniz Yılmaz" style="width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(212, 162, 62, 0.45); background: rgba(10, 22, 40, 0.9); color: #FFFFFF; font-size: 0.92rem; outline: none; box-sizing: border-box;">
+    </div>
+
+    <div style="margin-bottom: 22px;">
+      <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #FAF3E3; margin-bottom: 6px;">Telefon / WhatsApp:</label>
+      <input type="tel" id="gnPhone" placeholder="Örn: 0532 000 00 00" style="width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(212, 162, 62, 0.45); background: rgba(10, 22, 40, 0.9); color: #FFFFFF; font-size: 0.92rem; outline: none; box-sizing: border-box;">
+    </div>
+
+    <button type="button" onclick="submitGameNight()" style="width: 100%; padding: 14px; border-radius: 14px; border: 1px solid #D4A23E; background: linear-gradient(135deg, #7A1C24 0%, #9E2430 100%); color: #FFFFFF; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(122, 28, 36, 0.35);">
+      Kopyala &amp; Instagram'ı Aç 🚀
+    </button>
+
+  </div>
+</div>
+
+<script>
+  function openGameNightModal() {
+    document.getElementById('gameNightModal').style.display = 'flex';
+  }
+
+  function closeGameNightModal() {
+    document.getElementById('gameNightModal').style.display = 'none';
+  }
+
+  function submitGameNight() {
+    const name = document.getElementById('gnName').value.trim();
+    const phone = document.getElementById('gnPhone').value.trim();
+
+    if (!name || !phone) {
+      alert('Lütfen adınızı ve telefon numaranızı girin.');
+      return;
+    }
+
+    const message = `Merhaba Ronda Social Club! 🎲\nRonda Oyun Gecesi (19.30 - 21.30 / 400 ₺) için rezervasyon yaptırmak istiyorum.\n\nAd Soyad: ${name}\nTelefon: ${phone}`;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(message).then(() => {
+        alert('Mesajın kopyalandı! Açılan Instagram DM ekranında yapıştırıp gönderebilirsin.');
+        window.open('https://instagram.com', '_blank');
+        closeGameNightModal();
+      }).catch(() => {
+        window.open('https://instagram.com', '_blank');
+        closeGameNightModal();
+      });
+    } else {
+      window.open('https://instagram.com', '_blank');
+      closeGameNightModal();
+    }
+  }
+</script>
+
 </div>
 <!-- SPEAKING CLUB REZERVASYON PENCERESİ (MODAL) -->
 <div id="speakingModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(16, 37, 66, 0.82); backdrop-filter: blur(5px); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
@@ -661,11 +720,8 @@ hr, .divider {
         <div class="card-left"><div class="card-icon">🎵</div><div class="card-texts"><span class="card-title">TikTok'ta Bizi İzleyin</span><span class="card-desc">Eğlenceli etkinlik kesitleri</span></div></div>
         <span class="badge-pill badge-tiktok">Takip Et</span>
       </a>
-      <div class="link-card upcoming">
-        <div class="card-left"><div class="card-icon">🎬</div><div class="card-texts"><span class="card-title">Movie &amp; Quiz Nights</span><span class="card-desc">Kültür okumaları ve trivia akşamları</span></div></div>
-        <span class="badge-pill badge-soon">Yakında</span>
-      </div>
-
+      
+     
     </div>
     
     <div class="venue-capsule"><span>📍 115 Karma Atölye &amp; 5. Kat</span></div>
