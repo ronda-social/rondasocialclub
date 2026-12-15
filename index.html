@@ -22,8 +22,9 @@
   --text-white: #FFFFFF;
   --accent-green: #25D366;
   --accent-ig: #E1306C;
+}
 
-    * {
+  
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -32,32 +33,49 @@
       user-select: none;
     }
 
-    body {
-      background-color: var(--bg-dark);
-      color: var(--cream);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 24px 14px 44px;
-      position: relative;
-      overflow-x: hidden;
-    }
+   
+:root {
+  --bg-dark: #FAF3E3;
+  --navy-deep: #102542;
+  --navy-card: rgba(16, 37, 66, 0.94);
+  --navy-border: rgba(212, 162, 62, 0.55);
+  --copper: #D4A23E;
+  --copper-glow: #F4B942;
+  --copper-bright: #7A1C24;
+  --cream: #102542;
+  --cream-muted: #4A5568;
+  --text-white: #FFFFFF;
+  --accent-green: #25D366;
+  --accent-ig: #E1306C;
+}
 
-    .cosmic-viewport {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-      background: radial-gradient(circle at 18% 85%, rgba(200, 125, 70, 0.24) 0%, transparent 48%),
-                  radial-gradient(circle at 82% 18%, rgba(85, 45, 145, 0.35) 0%, transparent 52%),
-                  radial-gradient(circle at 50% 50%, rgba(22, 15, 38, 0.9) 0%, #080410 100%);
-    }
+body {
+  background-color: var(--bg-dark);
+  color: var(--cream);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 24px 14px 44px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+   .cosmic-viewport {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 18% 85%, rgba(212, 162, 62, 0.16) 0%, transparent 48%),
+              radial-gradient(circle at 82% 18%, rgba(122, 28, 36, 0.10) 0%, transparent 52%),
+              radial-gradient(circle at 50% 50%, #FAF3E3 0%, #F2E6CE 100%);
+}
+
 
     #interactiveCanvas {
       position: absolute;
@@ -127,13 +145,57 @@
       text-shadow: 0 0 12px rgba(200, 125, 70, 0.5);
     }
 
-    .brand-bio {
-      font-size: 0.88rem;
-      color: var(--cream-muted);
-      line-height: 1.5;
-      margin-bottom: 20px;
-      padding: 0 8px;
-    }
+   /* === RONDA SOCIAL CLUB KURUMSAL RENK UYUMU === */
+
+/* 1. Ana Başlık ve Biyografi Metni (Krem Zemin Üzerinde Net Lacivert) */
+h1, .brand-title, .header-title {
+  color: #102542 !important;
+  letter-spacing: 0.5px;
+}
+
+.brand-bio {
+  color: #2B3A55 !important;
+}
+
+/* 2. Koyu Lacivert Kutucuklar ve Altın Çerçeveler */
+.link-card, .card, .btn-link, a[class*="card"], a[class*="btn"] {
+  background: linear-gradient(135deg, #102542 0%, #18345E 100%) !important;
+  border: 1.5px solid #D4A23E !important;
+  color: #FAF3E3 !important;
+  box-shadow: 0 6px 18px rgba(16, 37, 66, 0.16) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+/* Kutucukların İçindeki Başlık ve Alt Açıklama Yazıları */
+.link-card *, .card *, .btn-link * {
+  color: #FAF3E3 !important;
+}
+
+/* Kutucuğun Üzerine Gelince Altın & Bordo Vurgu */
+.link-card:hover, .card:hover, .btn-link:hover {
+  transform: translateY(-2px);
+  border-color: #7A1C24 !important;
+  box-shadow: 0 10px 24px rgba(122, 28, 36, 0.22) !important;
+}
+
+/* 3. Etiketler, Rozetler ve Öne Çıkan Detaylar (Altın Sarısı & Bordo) */
+.badge, .tag, .pill, [class*="badge"] {
+  background-color: #D4A23E !important;
+  color: #102542 !important;
+  font-weight: 700 !important;
+  border: 1px solid #7A1C24 !important;
+}
+
+/* 4. Logo Çerçevesi ve Ayırıcı Çizgiler */
+.avatar, .logo, img[class*="logo"], img[class*="avatar"] {
+  border: 3px solid #D4A23E !important;
+  box-shadow: 0 4px 15px rgba(16, 37, 66, 0.2) !important;
+}
+
+hr, .divider {
+  border-color: rgba(212, 162, 62, 0.45) !important;
+}
+
 
     .status-badge {
       display: inline-flex;
@@ -366,17 +428,7 @@
         <span class="badge-pill badge-price">300 ₺</span>
       </div>
 
-      <!-- 2. Arkadaş Kampanyası -->
-      <div class="link-card" onclick="window.openPromoModal()">
-        <div class="card-left">
-          <div class="card-icon">👥</div>
-          <div class="card-texts">
-            <span class="card-title">Arkadaşını Getir Kampanyası</span>
-            <span class="card-desc">Daha önce gelmeyen arkadaşınla gel, kişi başı 200 TL öde!</span>
-          </div>
-        </div>
-        <span class="badge-pill badge-promo">200 ₺ / Kişi</span>
-      </div>
+      
 
       <!-- 3. GÜNCEL Günün Kelimesi & Phrasal Verbs Kartı -->
       <div class="link-card vocab-card" onclick="window.openVocabModal()">
@@ -415,14 +467,7 @@
         <span class="badge-pill ai-badge">AI Canlı</span>
       </div>
 
-      <!-- 6. Web -->
-      <div class="link-card website-card" onclick="window.openWebsiteModal()">
-        <div class="card-left">
-          <div class="card-icon">🌐</div>
-          <div class="card-texts"><span class="card-title">Resmi Web Sitesi</span><span class="card-desc">Kulüp vizyonu, etkinlik takvimi &amp; manifesto</span></div>
-        </div>
-        <span class="badge-pill badge-web-soon">Yapım Aşamasında 🚧</span>
-      </div>
+    
 
       <!-- 7. IG -->
       <a href="https://ig.me/m/rondasocialclub" id="link-ig" class="link-card instagram-card" target="_blank">
