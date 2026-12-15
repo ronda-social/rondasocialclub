@@ -1148,6 +1148,29 @@ hr, .divider {
   background: linear-gradient(135deg, #FFF9EC 0%, #F2D8A7 100%) !important;
   border: 2px solid #7A1C24 !important;
 }
+  /* 1. TÜM KUTUCUKLARDAKİ YAZI RENKLERİNİ BİREBİR EŞİTLE */
+.link-card .card-title, [class*="link-card"] .card-title {
+  color: #102542 !important;
+}
+.link-card .card-desc, [class*="link-card"] .card-desc {
+  color: #7A1C24 !important;
+  opacity: 0.92 !important;
+}
+
+/* 2. TÜM AÇILIR PENCERELERİN (GÜNÜN KELİMESİ, AI KOÇU, SPEAKING) İÇ KUTULARINI KREM YAP */
+[class*="modal"] > div, [id*="modal"] > div, [id*="Modal"] > div,
+.modal-box, .modal-content, .modal-card, .popup-card, .dialog-box {
+  background: #FAF3E3 !important;
+  background-color: #FAF3E3 !important;
+  border: 2px solid #D4A23E !important;
+  color: #102542 !important;
+}
+
+/* Açılır Pencere İçindeki Koyu Kartları / Soru Kutularını da Aydınlık Yap */
+[class*="modal"] > div div, [id*="modal"] > div div, [id*="Modal"] > div div {
+  border-color: rgba(212, 162, 62, 0.45) !important;
+}
+
 </style>
   
 </body>
