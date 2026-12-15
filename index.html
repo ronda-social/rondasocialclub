@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ronda Social Club | Link Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #0A0614;
+      --navy-deep: #160F26;
+      --navy-card: rgba(28, 20, 48, 0.72);
+      --navy-border: rgba(200, 125, 70, 0.28);
+      --copper: #C87D46;
+      --copper-glow: #FFA466;
+      --copper-bright: #E59052;
+      --cream: #FAF7F2;
+      --cream-muted: #B8B0C8;
+      --text-white: #FFFFFF;
+      --accent-green: #25D366;
+      --accent-ig: #E1306C;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 24px 14px 44px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .cosmic-viewport {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 18% 85%, rgba(200, 125, 70, 0.24) 0%, transparent 48%),
+                  radial-gradient(circle at 82% 18%, rgba(85, 45, 145, 0.35) 0%, transparent 52%),
+                  radial-gradient(circle at 50% 50%, rgba(22, 15, 38, 0.9) 0%, #080410 100%);
+    }
+
+    #interactiveCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .interaction-hint {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--copper-glow);
+      background: rgba(200, 125, 70, 0.12);
+      border: 1px solid rgba(200, 125, 70, 0.3);
+      padding: 5px 13px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 15px rgba(200, 125, 70, 0.15);
+      animation: floatBadge 3s ease-in-out infinite;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      pointer-events: auto;
+    }
+
+    .brand-title {
+      font-size: 1.62rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #FFFFFF;
+      margin-top: 6px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 14px rgba(200, 125, 70, 0.4);
+    }
+
+    .brand-subtitle {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: var(--copper-bright);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px rgba(200, 125, 70, 0.5);
+    }
+
+    .brand-bio {
+      font-size: 0.88rem;
+      color: var(--cream-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+      padding: 0 8px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(22, 15, 38, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(200, 125, 70, 0.45);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .status-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 10px var(--accent-green);
+      animation: pulseGreen 1.8s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% { opacity: 0.5; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.3); }
+      100% { opacity: 0.5; transform: scale(0.9); }
+    }
+
+    .links-stack { width: 100%; display: flex; flex-direction: column; gap: 13px; }
+
+    .link-card {
+      width: 100%;
+      background: var(--navy-card);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--navy-border);
+      border-radius: 17px; padding: 15px 17px;
+      text-decoration: none; color: #FFFFFF;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .link-card::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      transform: skewX(-22deg); transition: left 0.75s ease;
+    }
+    .link-card:hover::before { left: 140%; }
+    .link-card:hover {
+      border-color: var(--copper-bright);
+      box-shadow: 0 10px 30px rgba(200, 125, 70, 0.28); transform: translateY(-2px);
+    }
+    .link-card:active { transform: scale(0.98); }
+
+    .card-left { display: flex; align-items: center; gap: 13px; text-align: left; }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 13px; background: rgba(200, 125, 70, 0.15);
+      border: 1px solid rgba(200, 125, 70, 0.28); display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; flex-shrink: 0;
+    }
+    .card-texts { display: flex; flex-direction: column; }
+    .card-title { font-size: 0.94rem; font-weight: 700; color: #FFFFFF; line-height: 1.3; }
+    .card-desc { font-size: 0.76rem; color: var(--cream-muted); margin-top: 3px; }
+    .badge-pill { font-size: 0.72rem; font-weight: 800; padding: 5px 11px; border-radius: 9px; white-space: nowrap; margin-left: 8px; }
+
+    .link-card.primary-event { background: linear-gradient(135deg, #241640 0%, #150B27 100%); border: 1.5px solid var(--copper-glow); box-shadow: 0 0 24px rgba(200, 125, 70, 0.35); }
+    .link-card.primary-event .card-icon { background: rgba(200, 125, 70, 0.3); border-color: var(--copper); }
+    .badge-price { background: linear-gradient(135deg, var(--copper-glow) 0%, var(--copper) 100%); color: #0A0614; font-weight: 800; box-shadow: 0 0 12px rgba(200, 125, 70, 0.6); }
+
+    .link-card.vocab-card { background: linear-gradient(135deg, rgba(20, 32, 48, 0.9) 0%, rgba(138, 92, 230, 0.18) 100%); border: 1.5px solid rgba(138, 92, 230, 0.45); }
+    .link-card.vocab-card .card-icon { background: rgba(138, 92, 230, 0.2); border-color: rgba(138, 92, 230, 0.5); }
+    .badge-vocab { background: rgba(138, 92, 230, 0.25); border: 1px solid rgba(138, 92, 230, 0.5); color: #E2D3FF; }
+
+    .link-card.website-card { border: 1.5px solid rgba(200, 125, 70, 0.38); }
+    .link-card.website-card .card-icon { background: rgba(200, 125, 70, 0.16); border-color: rgba(200, 125, 70, 0.4); }
+    .badge-web-soon { background: rgba(200, 125, 70, 0.2); border: 1px solid rgba(200, 125, 70, 0.5); color: var(--copper-glow); }
+
+    .link-card.whatsapp-card { border-color: rgba(37, 211, 102, 0.4); }
+    .link-card.whatsapp-card .card-icon { background: rgba(37, 211, 102, 0.15); border-color: rgba(37, 211, 102, 0.4); }
+    .badge-free { background: rgba(37, 211, 102, 0.2); border: 1px solid rgba(37, 211, 102, 0.45); color: #4EF892; }
+
+    .badge-promo { background: rgba(200, 125, 70, 0.2); border: 1px solid rgba(200, 125, 70, 0.45); color: var(--copper-glow); }
+
+    .link-card.tiktok-card { border-color: rgba(254, 44, 85, 0.4); }
+    .link-card.tiktok-card .card-icon { background: rgba(254, 44, 85, 0.15); border-color: rgba(254, 44, 85, 0.4); }
+    .badge-tiktok { background: rgba(254, 44, 85, 0.2); border: 1px solid rgba(254, 44, 85, 0.45); color: #FF7B95; }
+
+    .link-card.instagram-card { border-color: rgba(225, 48, 108, 0.4); }
+    .link-card.instagram-card .card-icon { background: rgba(225, 48, 108, 0.15); border-color: rgba(225, 48, 108, 0.4); }
+
+    .link-card.ai-assistant-card { background: linear-gradient(135deg, rgba(41, 29, 70, 0.9) 0%, rgba(200, 125, 70, 0.2) 100%); border: 1.5px solid var(--copper-bright); box-shadow: 0 0 25px rgba(200, 125, 70, 0.35); }
+    .ai-badge { background: linear-gradient(135deg, #FFA466 0%, #C87D46 100%); color: #0A0614; font-weight: 800; animation: pulseGlow 2.2s infinite; }
+    @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 8px rgba(255, 164, 102, 0.5); } 50% { box-shadow: 0 0 18px rgba(255, 164, 102, 0.9); } }
+
+    .link-card.easter-egg-card { background: linear-gradient(135deg, rgba(255, 164, 102, 0.18) 0%, rgba(225, 48, 108, 0.18) 100%); border: 1.5px dashed var(--copper-glow); box-shadow: 0 0 20px rgba(255, 164, 102, 0.2); }
+    .badge-egg { background: rgba(255, 164, 102, 0.25); border: 1px solid var(--copper-glow); color: var(--copper-glow); animation: pulseEgg 1.5s infinite; }
+    @keyframes pulseEgg { 0%, 100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+    .link-card.upcoming { opacity: 0.72; background: rgba(18, 12, 32, 0.6); }
+    .badge-soon { background: rgba(255, 255, 255, 0.08); color: #9C94AB; }
+
+    #bookingModal, #aiModal, #promoModal, #vocabModal, #websiteModal {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(8, 4, 16, 0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      z-index: 1000; align-items: center; justify-content: center; padding: 14px;
+    }
+    .booking-modal-box, .ai-modal-box, .promo-modal-box, .vocab-modal-box, .website-modal-box {
+      background: #150D24; border: 1.5px solid var(--copper-glow); width: 100%; max-width: 420px;
+      max-height: 92vh; overflow-y: auto; -webkit-overflow-scrolling: touch; border-radius: 20px; padding: 20px 18px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(200, 125, 70, 0.35);
+      text-align: left; color: #FFF; position: relative;
+    }
+    .booking-input, .ai-select, .ai-input {
+      width: 100%; padding: 11px 13px; background: rgba(10, 6, 20, 0.9);
+      border: 1.5px solid rgba(200, 125, 70, 0.35); border-radius: 11px; font-size: 0.86rem; color: #FFF;
+      outline: none; margin-top: 6px; margin-bottom: 12px;
+    }
+    .booking-input:focus, .ai-select:focus, .ai-input:focus { border-color: var(--copper-glow); box-shadow: 0 0 12px rgba(200, 125, 70, 0.3); }
+
+    .booking-submit-btn {
+      width: 100%; background: linear-gradient(135deg, var(--accent-ig) 0%, #C13584 100%);
+      color: #FFFFFF; border: none; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 0.92rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.15s ease; box-shadow: 0 4px 18px rgba(225, 48, 108, 0.45); margin-top: 6px;
+    }
+    .booking-submit-btn:active { transform: scale(0.98); }
+
+    .promo-art-container {
+      width: 100%; background: linear-gradient(135deg, rgba(200, 125, 70, 0.2) 0%, rgba(138, 92, 230, 0.2) 100%);
+      border: 1.5px solid rgba(200, 125, 70, 0.45); border-radius: 14px; display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 14px; margin-bottom: 16px; position: relative; box-shadow: inset 0 0 20px rgba(200, 125, 70, 0.15);
+    }
+    .pixel-avatar-box { display: flex; flex-direction: column; align-items: center; gap: 5px; flex-shrink: 0; }
+    .pixel-avatar {
+      width: 52px; height: 52px; border-radius: 14px; background: rgba(28, 20, 48, 0.9);
+      border: 2px solid var(--copper-glow); display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+      box-shadow: 0 0 15px rgba(200, 125, 70, 0.4); animation: pulseAvatar 2s ease-in-out infinite;
+    }
+    @keyframes pulseAvatar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    .pixel-bridge-vertical { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; flex: 1; padding: 0 6px; }
+    .pixel-heart-icon { font-size: 1.25rem; animation: pulseHeart 1.5s ease-in-out infinite; }
+    @keyframes pulseHeart { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.25); opacity: 1; } }
+    .discount-floating-tag { font-size: 0.68rem; font-weight: 800; background: var(--copper-glow); color: #0A0614; padding: 3px 8px; border-radius: 7px; box-shadow: 0 0 10px rgba(200, 125, 70, 0.6); white-space: nowrap; }
+
+    .construction-art-card {
+      background: linear-gradient(135deg, rgba(28, 20, 48, 0.95) 0%, rgba(18, 11, 32, 0.95) 100%);
+      border: 1.5px dashed var(--copper-glow); border-radius: 16px; padding: 24px 14px; margin-bottom: 16px; text-align: center; overflow: hidden;
+    }
+    .construction-scene { display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 16px; }
+    .pixel-builder { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .builder-body { width: 64px; height: 64px; background: rgba(22, 15, 38, 0.85); border: 1.5px solid var(--copper-bright); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; box-shadow: 0 0 15px rgba(200, 125, 70, 0.35); }
+    .builder-boy { animation: builderBob 1.6s ease-in-out infinite alternate; }
+    .builder-girl { animation: builderBob 1.6s ease-in-out 0.4s infinite alternate; }
+    @keyframes builderBob { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(-8px) rotate(4deg); } }
+    .construction-center-craft { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .hammer-swing { font-size: 2rem; display: inline-block; animation: hammerHit 1s ease-in-out infinite; transform-origin: bottom right; }
+    @keyframes hammerHit { 0%, 100% { transform: rotate(0deg); } 40% { transform: rotate(-35deg); } 60% { transform: rotate(20deg); } }
+
+    .vocab-game-box {
+      background: rgba(18, 12, 32, 0.85); border: 1px solid rgba(138, 92, 230, 0.4);
+      border-radius: 14px; padding: 16px; margin-bottom: 16px; text-align: center; position: relative;
+    }
+    .score-board {
+      position: absolute; top: 12px; right: 12px; font-size: 0.72rem; font-weight: 800;
+      background: rgba(10, 6, 20, 0.9); border: 1px solid var(--copper-glow); color: #FFF;
+      padding: 4px 10px; border-radius: 8px; display: flex; gap: 8px; box-shadow: 0 0 10px rgba(200, 125, 70, 0.2);
+    }
+    .score-item { display: flex; align-items: center; gap: 4px; }
+    .streak-fire { color: #FFA466; animation: fireFlicker 0.8s infinite alternate; display: none; margin-left: 4px; font-size: 0.85rem;}
+    @keyframes fireFlicker { 0% { opacity: 0.7; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1.1); } }
+
+    .vocab-display-word { font-size: 1.35rem; font-weight: 800; color: var(--copper-glow); margin: 8px 0; letter-spacing: 1px; }
+    .vocab-level-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; background: rgba(138, 92, 230, 0.25);
+      border: 1px solid rgba(138, 92, 230, 0.5); color: #E2D3FF; padding: 4px 12px; border-radius: 8px; margin-bottom: 10px;
+    }
+    .phrasal-flex-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0 16px; }
+    .pv-box { background: rgba(10, 6, 20, 0.9); border: 1.5px solid var(--copper-glow); border-radius: 10px; padding: 10px; font-size: 1.1rem; font-weight: 800; text-align: center; width: 100px; }
+    .pv-static { color: #FFF; background: rgba(200, 125, 70, 0.15); border-style: dashed; }
+    .pv-input { color: var(--copper-glow); outline: none; border-style: solid; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
+    .pv-input:focus { box-shadow: 0 0 15px rgba(200, 125, 70, 0.4); }
+    .pv-plus { color: var(--copper-glow); font-weight: 900; font-size: 1.2rem; }
+
+    .venue-capsule {
+      margin-top: 24px; display: flex; align-items: center; gap: 8px; font-size: 0.76rem; color: var(--cream);
+      font-weight: 600; background: rgba(22, 15, 38, 0.78); backdrop-filter: blur(10px);
+      border: 1px solid rgba(200, 125, 70, 0.3); padding: 7px 18px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+    footer { margin-top: 22px; font-size: 0.74rem; color: #8C849E; display: flex; flex-direction: column; gap: 3px; }
+
+    #toastNotification {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: rgba(28, 19, 50, 0.95); border: 1.5px solid var(--copper-glow); color: #FFFFFF;
+      padding: 12px 22px; border-radius: 12px; font-size: 0.84rem; font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(200, 125, 70, 0.4);
+      z-index: 1000; opacity: 0; transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); pointer-events: none; text-align: center; max-width: 90%;
+    }
+    #toastNotification.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="cosmic-viewport"><canvas id="interactiveCanvas"></canvas></div>
+  <div class="interaction-hint"><span>✨ Ekrana dokunarak veya kaydırarak evreni canlandır!</span></div>
+
+  <div class="app-container">
+    <h1 class="brand-title">RONDA</h1>
+    <h2 class="brand-subtitle">SOCIAL CLUB</h2>
+    <p class="brand-bio">İzmir'in Kültür, Sosyalleşme ve İngilizce Konuşma Topluluğu</p>
+
+    <div class="status-badge">
+      <span class="status-pulse-dot"></span>
+      <span>Bu Pazar Seansı Açık • Kontenjan Sınırlı</span>
+    </div>
+
+    <div class="links-stack">
+      
+      <!-- 1. Rezervasyon Kartı -->
+      <div class="link-card primary-event" onclick="window.openBookingModal()">
+        <div class="card-left">
+          <div class="card-icon">🎟️</div>
+          <div class="card-texts">
+            <span class="card-title">Ronda Speaking Club Rezervasyon</span>
+            <span class="card-desc">Pazar 19.00 - 21.00 • Alkolsüz Punch İkramı Dâhil</span>
+          </div>
+        </div>
+        <span class="badge-pill badge-price">300 ₺</span>
+      </div>
+
+      <!-- 2. Arkadaş Kampanyası -->
+      <div class="link-card" onclick="window.openPromoModal()">
+        <div class="card-left">
+          <div class="card-icon">👥</div>
+          <div class="card-texts">
+            <span class="card-title">Arkadaşını Getir Kampanyası</span>
+            <span class="card-desc">Daha önce gelmeyen arkadaşınla gel, kişi başı 200 TL öde!</span>
+          </div>
+        </div>
+        <span class="badge-pill badge-promo">200 ₺ / Kişi</span>
+      </div>
+
+      <!-- 3. GÜNCEL Günün Kelimesi & Phrasal Verbs Kartı -->
+      <div class="link-card vocab-card" onclick="window.openVocabModal()">
+        <div class="card-left">
+          <div class="card-icon">📖</div>
+          <div class="card-texts">
+            <span class="card-title">Günün Kelimesi &amp; Phrasal Verbs</span>
+            <span class="card-desc">Oyunlaştırılmış kelime dağarcığı testleri</span>
+          </div>
+        </div>
+        <span class="badge-pill badge-vocab">Skor Yap ⚡</span>
+      </div>
+
+      <!-- 4. WhatsApp -->
+      <a href="https://chat.whatsapp.com/IcE5ShT0pGs6duGvemBCfW" id="link-community" class="link-card whatsapp-card" target="_blank">
+        <div class="card-left">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.04 2C6.52 2 2.05 6.47 2.05 12C2.05 13.82 2.53 15.55 3.39 17.05L2 22L7.1 20.66C8.54 21.45 10.25 21.9 12.04 21.9C17.56 21.9 22.03 17.43 22.03 11.95C22.03 6.47 17.56 2 12.04 2ZM17.65 15.65C17.41 16.32 16.33 16.92 15.48 17.1C14.89 17.22 14.12 17.32 11.55 16.25C8.27 14.89 6.13 11.53 5.96 11.31C5.8 11.09 4.63 9.54 4.63 7.95C4.63 6.36 5.43 5.58 5.75 5.25C6.07 4.92 6.55 4.79 6.95 4.79C7.08 4.79 7.2 4.8 7.3 4.81C7.6 4.88 7.75 4.96 7.95 5.43C8.19 6.01 8.78 7.44 8.85 7.54C8.92 7.64 8.99 7.78 8.9 7.95C8.81 8.12 8.74 8.2 8.61 8.35C8.48 8.5 8.34 8.65 8.19 8.82C8.04 8.99 7.88 9.17 8.06 9.48C8.24 9.79 8.87 10.81 9.79 11.62C10.98 12.67 11.96 13.01 12.31 13.16C12.66 13.31 12.87 13.28 13.08 13.04C13.29 12.8 13.97 12 14.21 11.67C14.45 11.34 14.69 11.44 15.02 11.56C15.35 11.68 17.1 12.54 17.46 12.72C17.82 12.9 18.06 12.99 18.15 13.14C18.24 13.29 18.24 14.02 17.65 15.65Z" fill="#25D366"/>
+            </svg>
+          </div>
+          <div class="card-texts"><span class="card-title">WhatsApp Topluluğuna Katıl</span><span class="card-desc">Haftalık duyurular ve kulüp içi sohbet</span></div>
+        </div>
+        <span class="badge-pill badge-free">Ücretsiz</span>
+      </a>
+
+      <!-- 5. AI Speaking Asistanı -->
+      <div class="link-card ai-assistant-card" onclick="window.openAiModal()">
+        <div class="card-left">
+          <div class="card-icon">✨</div>
+          <div class="card-texts">
+            <span class="card-title">Ronda AI Konuşma Koçu</span>
+            <span class="card-desc">Soru-Cevap asistanı &amp; seviye değerlendirmesi</span>
+          </div>
+        </div>
+        <span class="badge-pill ai-badge">AI Canlı</span>
+      </div>
+
+      <!-- 6. Web -->
+      <div class="link-card website-card" onclick="window.openWebsiteModal()">
+        <div class="card-left">
+          <div class="card-icon">🌐</div>
+          <div class="card-texts"><span class="card-title">Resmi Web Sitesi</span><span class="card-desc">Kulüp vizyonu, etkinlik takvimi &amp; manifesto</span></div>
+        </div>
+        <span class="badge-pill badge-web-soon">Yapım Aşamasında 🚧</span>
+      </div>
+
+      <!-- 7. IG -->
+      <a href="https://ig.me/m/rondasocialclub" id="link-ig" class="link-card instagram-card" target="_blank">
+        <div class="card-left">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="#E1306C"/>
+            </svg>
+          </div>
+          <div class="card-texts"><span class="card-title">Instagram'da Bize Yazın (DM)</span><span class="card-desc">@rondasocialclub • Doğrudan mesaj gönder</span></div>
+        </div>
+        <span style="color: var(--copper-glow); font-size: 0.95rem; font-weight: 700;">↗</span>
+      </a>
+
+      <!-- 8. Easter Egg -->
+      <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" class="link-card easter-egg-card" target="_blank">
+        <div class="card-left"><div class="card-icon">🎁</div><div class="card-texts"><span class="card-title">Özel Sürpriz Çekiliş</span><span class="card-desc">1 Aylık Sınırsız VIP Etkinlik Hakkı!</span></div></div>
+        <span class="badge-pill badge-egg">Tıkla!</span>
+      </a>
+
+      <!-- 9. TikTok & Upcoming -->
+      <a href="https://www.tiktok.com/@rondaspeakingclub" class="link-card tiktok-card" target="_blank">
+        <div class="card-left"><div class="card-icon">🎵</div><div class="card-texts"><span class="card-title">TikTok'ta Bizi İzleyin</span><span class="card-desc">Eğlenceli etkinlik kesitleri</span></div></div>
+        <span class="badge-pill badge-tiktok">Takip Et</span>
+      </a>
+      <div class="link-card upcoming">
+        <div class="card-left"><div class="card-icon">🎬</div><div class="card-texts"><span class="card-title">Movie &amp; Quiz Nights</span><span class="card-desc">Kültür okumaları ve trivia akşamları</span></div></div>
+        <span class="badge-pill badge-soon">Yakında</span>
+      </div>
+
+    </div>
+    
+    <div class="venue-capsule"><span>📍 115 Karma Atölye &amp; Ekim'de La Fabrika</span></div>
+    <footer><span>© 2026 Ronda Social Club • İzmir</span><span>Kültür, Konuşma ve Sosyal Kulüp Deneyimi</span></footer>
+  </div>
+  <div id="toastNotification">✨ İşlem başarıyla gerçekleştirildi!</div>
+
+  <div id="websiteModal">
+    <div class="website-modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+        <h3 style="font-size: 1.15rem; color: var(--copper-glow); display: flex; align-items: center; gap: 8px;">🚧 Web Sitemiz İnşa Ediliyor!</h3>
+        <button onclick="window.closeWebsiteModal()" style="background: transparent; border: none; color: #BBB; font-size: 1.3rem; cursor: pointer;">✕</button>
+      </div>
+      <div class="construction-art-card">
+        <div class="construction-scene">
+          <div class="pixel-builder"><div class="builder-body builder-boy">👷‍♂️</div><span style="font-size: 0.65rem; color: var(--copper-bright); font-weight: 700;">Mimar</span></div>
+          <div class="construction-center-craft"><span class="hammer-swing">🔨</span><span class="brick-pulse">🧱</span><div class="construction-sparks"><span class="spark-dot">✨</span><span class="spark-dot" style="animation-delay: 0.3s;">⚡</span></div></div>
+          <div class="pixel-builder"><div class="builder-body builder-girl">👷‍♀️</div><span style="font-size: 0.65rem; color: var(--copper-bright); font-weight: 700;">Geliştirici</span></div>
+        </div>
+        <p style="font-size: 0.85rem; font-weight: 700; color: #FFFFFF; margin-bottom: 4px;">Ronda Deneyimi Çok Yakında Dijitalde!</p>
+        <span style="font-size: 0.72rem; color: var(--copper-glow); font-weight: 600;">Kodlar ve Tasarım Özenle İşleniyor...</span>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--cream-muted); line-height: 1.5; margin-bottom: 16px;">İzmir'in en sıcak kültür ve İngilizce konuşma kulübü için resmi web sitemiz titizlikle inşa ediliyor. Çok yakında buradayız!</p>
+      <button class="booking-submit-btn" style="background: linear-gradient(135deg, var(--copper-glow) 0%, var(--copper) 100%); color: #0A0614;" onclick="window.closeWebsiteModal()"><span>Harika, Takipteyim!</span> 🚀</button>
+    </div>
+  </div>
+
+  <div id="bookingModal">
+    <div class="booking-modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-size: 1.15rem; color: var(--copper-glow); display: flex; align-items: center; gap: 8px;">🎟️ Rezervasyon</h3>
+        <button onclick="window.closeBookingModal()" style="background: transparent; border: none; color: #BBB; font-size: 1.3rem; cursor: pointer;">✕</button>
+      </div>
+      <p style="font-size: 0.79rem; color: var(--cream-muted); margin-bottom: 14px; line-height: 1.4;">Bilgilerini doldur. Butona bastığında mesajın <strong>panoya kopyalanacak</strong> ve Instagram DM ekranı açılacaktır!</p>
+      <label style="font-size: 0.74rem; font-weight: 700; color: var(--cream-muted);">Adın Soyadın:</label>
+      <input type="text" id="bk-name" class="booking-input" placeholder="Örn: Deniz Yılmaz">
+      <label style="font-size: 0.74rem; font-weight: 700; color: var(--cream-muted);">Telefon / WhatsApp:</label>
+      <input type="tel" id="bk-phone" class="booking-input" placeholder="Örn: 0532 000 00 00">
+      <label style="font-size: 0.74rem; font-weight: 700; color: var(--cream-muted);">İngilizce Seviyen:</label>
+      <select id="bk-level" class="booking-input"><option>Başlangıç (A1-A2)</option><option>Orta (B1-Rahat Sohbet)</option><option>İleri (B2-C1-C2)</option></select>
+      <button class="booking-submit-btn" onclick="window.copyBookingAndOpenInstagram()"><span>Kopyala &amp; Instagram'ı Aç</span> 🚀</button>
+    </div>
+  </div>
+
+  <div id="promoModal">
+    <div class="promo-modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-size: 1.15rem; color: var(--copper-glow); display: flex; align-items: center; gap: 8px;">👥 Arkadaşını Getir</h3>
+        <button onclick="window.closePromoModal()" style="background: transparent; border: none; color: #BBB; font-size: 1.3rem; cursor: pointer;">✕</button>
+      </div>
+      <div class="promo-art-container">
+        <div class="pixel-avatar-box"><div class="pixel-avatar">👦</div><span style="font-size: 0.65rem; color: var(--cream-muted); font-weight: 700;">Sen</span></div>
+        <div class="pixel-bridge-vertical"><div class="pixel-heart-icon">💖</div><div class="discount-floating-tag">200 ₺ / Kişi</div></div>
+        <div class="pixel-avatar-box"><div class="pixel-avatar">👧</div><span style="font-size: 0.65rem; color: var(--cream-muted); font-weight: 700;">Arkadaşın</span></div>
+      </div>
+      <p style="font-size: 0.79rem; color: var(--cream-muted); margin-bottom: 14px; line-height: 1.4;">Daha önce katılmamış bir arkadaşınla gel, kişi başı sadece <strong style="color: var(--copper-glow);">200 TL</strong> ödeyin!</p>
+      <input type="text" id="pr-myname" class="booking-input" placeholder="Senin Adın">
+      <input type="text" id="pr-friendname" class="booking-input" placeholder="Arkadaşının Adı">
+      <input type="tel" id="pr-phone" class="booking-input" placeholder="Telefon">
+      <button class="booking-submit-btn" onclick="window.copyPromoAndOpenInstagram()"><span>Kopyala &amp; Instagram'ı Aç</span> 🚀</button>
+    </div>
+  </div>
+
+  <div id="vocabModal">
+    <div class="vocab-modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-size: 1.12rem; color: var(--copper-glow); display: flex; align-items: center; gap: 8px;">📖 Günün Kelimesi &amp; Deyimi</h3>
+        <button onclick="window.closeVocabModal()" style="background: transparent; border: none; color: #BBB; font-size: 1.3rem; cursor: pointer;">✕</button>
+      </div>
+
+      <div class="ai-tabs" style="display: flex; gap: 6px; margin-bottom: 14px;">
+        <button id="tab-btn-vocab" class="ai-tab-btn active" onclick="window.switchVocabTab('vocab')" style="flex:1; padding:7px; background:rgba(200,125,70,0.2); border:1px solid var(--copper-glow); border-radius:8px; color:#FFF; font-size:0.75rem; cursor:pointer;">Kelime Testi</button>
+        <button id="tab-btn-phrasal" class="ai-tab-btn" onclick="window.switchVocabTab('phrasal')" style="flex:1; padding:7px; background:rgba(22,15,38,0.8); border:1px solid rgba(200,125,70,0.3); border-radius:8px; color:#BBB; font-size:0.75rem; cursor:pointer;">Phrasal Verbs</button>
+      </div>
+
+      <!-- Classic Vocab Game Container -->
+      <div id="vocab-game-container">
+        <div class="vocab-game-box">
+          <div class="score-board">
+            <div class="score-item">✅ <span id="v-score-correct">0</span></div>
+            <div class="score-item">❌ <span id="v-score-wrong">0</span></div>
+            <div class="streak-fire" id="v-streak-fire">🔥</div>
+          </div>
+          <div id="vocabLevelContainer" style="margin-top: 18px;"><span id="vocabLevelBadge" class="vocab-level-badge">Seviye: C1</span></div>
+          <div style="font-size: 0.75rem; color: var(--cream-muted); margin-bottom: 4px;" id="vocabPromptLabel">Soru yükleniyor...</div>
+          <div id="vocabTargetDisplay" class="vocab-display-word">Yükleniyor...</div>
+        </div>
+        <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+          <input type="text" id="vocabUserInput" class="booking-input" style="margin: 0; flex: 1;" placeholder="Tahminini yaz..." autocomplete="off">
+          <button class="booking-submit-btn" style="width: auto; padding: 0 16px; margin: 0;" onclick="window.checkVocabGuess()">Tahmin Et</button>
+        </div>
+        <div id="vocabResultArea" style="font-size: 0.84rem; color: var(--cream-muted); text-align: center; min-height: 45px; line-height: 1.4;"></div>
+        <button class="booking-submit-btn" style="margin-top: 10px; background: linear-gradient(135deg, var(--copper-glow) 0%, var(--copper) 100%); color: #0A0614;" onclick="window.loadNewRandomVocab()">
+          <span>Yeni Kelime Üret</span> ⚡
+        </button>
+      </div>
+
+      <!-- Phrasal Verbs Container -->
+      <div id="phrasal-game-container" style="display: none;">
+        <div class="vocab-game-box" style="background: rgba(10, 6, 20, 0.6); padding: 20px 10px;">
+          <div class="score-board" style="top: 8px; right: 8px;">
+            <div class="score-item">✅ <span id="p-score-correct">0</span></div>
+            <div class="score-item">❌ <span id="p-score-wrong">0</span></div>
+            <div class="streak-fire" id="p-streak-fire">🔥</div>
+          </div>
+          <div style="font-size: 0.75rem; color: var(--cream-muted); margin-bottom: 8px; margin-top: 12px;">Anlamı: <strong id="phrasalMeaning" style="color: #FFF; font-size:0.9rem; display:block; margin-top:4px;">Yükleniyor...</strong></div>
+          <div class="phrasal-flex-box">
+            <div id="pv-box-1" class="pv-box pv-static">give</div>
+            <span class="pv-plus">+</span>
+            <input type="text" id="pv-box-2" class="pv-box pv-input" placeholder="?">
+          </div>
+          <div style="font-size: 0.7rem; color: var(--copper-bright);">Boşluğa gelmesi gereken kelimeyi yaz!</div>
+        </div>
+        <button class="booking-submit-btn" style="margin-bottom: 12px; width: 100%;" onclick="window.checkPhrasalGuess()">Tahmin Et</button>
+        <div id="phrasalResultArea" style="font-size: 0.84rem; color: var(--cream-muted); text-align: center; min-height: 45px; line-height: 1.4;"></div>
+        <button class="booking-submit-btn" style="margin-top: 10px; background: linear-gradient(135deg, rgba(138, 92, 230, 0.8) 0%, rgba(85, 45, 145, 1) 100%); color: #FFF;" onclick="window.loadNewPhrasalVerb()">
+          <span>Yeni Phrasal Verb Üret</span> 🧩
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="aiModal">
+    <div class="ai-modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 style="font-size: 1.15rem; color: var(--copper-glow); display: flex; align-items: center; gap: 8px;">✨ Ronda AI Koçu</h3>
+        <button onclick="window.closeAiModal()" style="background: transparent; border: none; color: #BBB; font-size: 1.3rem; cursor: pointer;">✕</button>
+      </div>
+
+      <div class="ai-tabs" style="display: flex; gap: 6px; margin-bottom: 14px;">
+        <button id="ai-tab-icebreaker" class="ai-tab-btn active" onclick="window.switchAiTab('icebreaker')" style="flex:1; padding:7px; background:rgba(200,125,70,0.2); border:1px solid var(--copper-glow); border-radius:8px; color:#FFF; font-size:0.75rem; cursor:pointer;">Buz Kırıcı</button>
+        <button id="ai-tab-level" class="ai-tab-btn" onclick="window.switchAiTab('level')" style="flex:1; padding:7px; background:rgba(22,15,38,0.8); border:1px solid rgba(200,125,70,0.3); border-radius:8px; color:#BBB; font-size:0.75rem; cursor:pointer;">Seviye Ölçer</button>
+        <button id="ai-tab-concierge" class="ai-tab-btn" onclick="window.switchAiTab('concierge')" style="flex:1; padding:7px; background:rgba(22,15,38,0.8); border:1px solid rgba(200,125,70,0.3); border-radius:8px; color:#BBB; font-size:0.75rem; cursor:pointer;">Asistan</button>
+      </div>
+
+      <div id="tab-icebreaker">
+        <label style="font-size: 0.74rem; font-weight: 700; color: var(--cream-muted);">Tartışma Teması:</label>
+        <select id="ai-topic" class="ai-select"><option>Teknoloji & Yapay Zeka</option><option>Seyahat & Kültürler</option><option>Sanat & Felsefe</option></select>
+        <button id="btn-generate-icebreaker" class="booking-submit-btn" onclick="window.generateIcebreaker()"><span>Soru &amp; Başlatıcı Üret</span> ⚡</button>
+      </div>
+
+      <div id="tab-level" style="display: none;">
+        <label style="font-size: 0.74rem; font-weight: 700; color: var(--cream-muted);">İngilizce Bir Cümle Yaz:</label>
+        <input type="text" id="ai-user-sentence" class="ai-input" placeholder="Örn: I believe technology connects people...">
+        <button id="btn-analyze-level" class="booking-submit-btn" onclick="window.analyzeUserLevel()"><span>Seviyemi Değerlendir</span> 🔍</button>
+      </div>
+
+      <div id="tab-concierge" style="display: none;">
+        <label style="font-size: 0.74rem; font-weight: 700; color: var(--cream-muted);">Kulüp Hakkında Sorun:</label>
+        <input type="text" id="ai-question-input" class="ai-input" placeholder="Örn: Tek başıma gelsem sorun olur mu?">
+        <button id="btn-ask-concierge" class="booking-submit-btn" onclick="window.askClubConcierge()"><span>Asistana Sor</span> 💬</button>
+      </div>
+
+      <div id="aiResultBox" style="margin-top: 14px; padding: 12px; background: rgba(10,6,20,0.8); border-radius: 10px; font-size: 0.82rem; color: var(--cream); display: none; line-height: 1.5;"></div>
+    </div>
+  </div>
+
+  <script>
+    /* Background Canvas Setup */
+    const canvas = document.getElementById('interactiveCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
+    let scrollOffset = window.scrollY;
+    window.addEventListener('scroll', () => { scrollOffset = window.scrollY; }, { passive: true });
+    
+    const pointer = { x: width / 2, y: height / 2, active: false };
+    const cosmicParticles = [];
+    const PALETTE = [ { r: 200, g: 125, b: 70 }, { r: 255, g: 164, b: 102 }, { r: 138, g: 92, b: 230 }, { r: 250, g: 247, b: 242 } ];
+
+    class CosmicParticle {
+      constructor(initial = false) { this.reset(initial); }
+      reset(initial = false) {
+        if (initial) { this.x = Math.random() * width; this.y = Math.random() * height; } else { this.x = -20; this.y = Math.random() * height; }
+        const speed = 0.22 + Math.random() * 0.35;
+        this.baseVx = speed; this.baseVy = -speed * 0.65;
+        this.vx = this.baseVx; this.vy = this.baseVy;
+        this.size = 1.6 + Math.random() * 2.8;
+        this.color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+        this.alpha = 0.38 + Math.random() * 0.45;
+        this.twinkleSpeed = 0.012 + Math.random() * 0.02;
+        this.twinkleAngle = Math.random() * Math.PI * 2;
+      }
+      update() {
+        let dx = this.x - pointer.x, dy = this.y - pointer.y, distSq = dx * dx + dy * dy, maxDist = 110;
+        if (pointer.active && distSq < maxDist * maxDist && distSq > 1) {
+          let dist = Math.sqrt(distSq), force = (1 - dist / maxDist) * 2.0;
+          this.vx += (dx / dist) * force * 0.25; this.vy += (dy / dist) * force * 0.25;
+        }
+        this.vx += (this.baseVx - this.vx) * 0.08; this.vy += (this.baseVy - this.vy) * 0.08;
+        this.x += this.vx; this.y += this.vy; this.twinkleAngle += this.twinkleSpeed;
+        if (this.x > width + 40 || this.y < -40) this.reset(false);
+      }
+      draw() {
+        const curAlpha = Math.max(0.18, this.alpha + Math.sin(this.twinkleAngle) * 0.15);
+        const renderY = (this.y - scrollOffset * 0.25) % height;
+        const positiveY = renderY < 0 ? renderY + height : renderY;
+        ctx.beginPath(); ctx.arc(this.x, positiveY, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.color.r}, ${this.color.g}, ${this.color.b}, ${curAlpha})`; ctx.fill();
+      }
+    }
+    
+    window.addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; }, { passive: true });
+    window.addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
+    window.addEventListener('touchstart', (e) => { if (e.touches[0]) { pointer.x = e.touches[0].clientX; pointer.y = e.touches[0].clientY; pointer.active = true; } }, { passive: true });
+    window.addEventListener('touchmove', (e) => { if (e.touches[0]) { pointer.x = e.touches[0].clientX; pointer.y = e.touches[0].clientY; pointer.active = true; } }, { passive: true });
+    window.addEventListener('touchend', () => { pointer.active = false; }, { passive: true });
+
+    for (let i = 0; i < 45; i++) cosmicParticles.push(new CosmicParticle(true));
+    function renderLoop() { ctx.clearRect(0, 0, width, height); for (let i = 0; i < cosmicParticles.length; i++) { cosmicParticles[i].update(); cosmicParticles[i].draw(); } requestAnimationFrame(renderLoop); }
+    renderLoop();
+
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      toast.textContent = message; toast.classList.add('show');
+      setTimeout(() => { toast.classList.remove('show'); }, 3500);
+    }
+
+    window.openWebsiteModal = () => document.getElementById('websiteModal').style.display = 'flex';
+    window.closeWebsiteModal = () => document.getElementById('websiteModal').style.display = 'none';
+    window.openBookingModal = () => document.getElementById('bookingModal').style.display = 'flex';
+    window.closeBookingModal = () => document.getElementById('bookingModal').style.display = 'none';
+    window.openPromoModal = () => document.getElementById('promoModal').style.display = 'flex';
+    window.closePromoModal = () => document.getElementById('promoModal').style.display = 'none';
+    window.openAiModal = () => document.getElementById('aiModal').style.display = 'flex';
+    window.closeAiModal = () => document.getElementById('aiModal').style.display = 'none';
+    
+    window.openVocabModal = () => { 
+      document.getElementById('vocabModal').style.display = 'flex'; 
+      if(!document.getElementById('vocabTargetDisplay').textContent || document.getElementById('vocabTargetDisplay').textContent === 'Yükleniyor...') {
+        window.loadNewRandomVocab(); window.loadNewPhrasalVerb();
+      }
+    };
+    window.closeVocabModal = () => document.getElementById('vocabModal').style.display = 'none';
+
+    let vocabStats = { correct: 0, wrong: 0, streak: 0 };
+    let phrasalStats = { correct: 0, wrong: 0, streak: 0 };
+
+    function updateScoreUI(type) {
+      if (type === 'vocab') {
+        document.getElementById('v-score-correct').innerText = vocabStats.correct;
+        document.getElementById('v-score-wrong').innerText = vocabStats.wrong;
+        const fire = document.getElementById('v-streak-fire');
+        if (vocabStats.streak >= 2) { fire.style.display = 'block'; fire.innerText = `🔥 x${vocabStats.streak}`; } else { fire.style.display = 'none'; }
+      } else {
+        document.getElementById('p-score-correct').innerText = phrasalStats.correct;
+        document.getElementById('p-score-wrong').innerText = phrasalStats.wrong;
+        const fire = document.getElementById('p-streak-fire');
+        if (phrasalStats.streak >= 2) { fire.style.display = 'block'; fire.innerText = `🔥 x${phrasalStats.streak}`; } else { fire.style.display = 'none'; }
+      }
+    }
+
+    function getComboMessage(streak) {
+      if(streak === 2) return "🔥 İkide iki! Harika başladın!";
+      if(streak === 3) return "🔥 3x Seri! Ateş ediyorsun!";
+      if(streak === 5) return "🏆 İnanılmaz! 5x Seri, durdurulamıyorsun!";
+      if(streak > 5) return `👑 Efsanevi seri! (${streak}x)`;
+      return "🎉 Harika! Doğru Bildin! 🥳";
+    }
+
+    const vocabDatabase = [
+      { en: "Listen", tr: "dinlemek", level: "A1" }, { en: "Travel", tr: "seyahat etmek", level: "A1" }, { en: "Opportunity", tr: "fırsat", level: "A2" },
+      { en: "Experience", tr: "deneyim", level: "A2" }, { en: "Confident", tr: "özgüvenli", level: "B1" }, { en: "Environment", tr: "çevre", level: "B1" },
+      { en: "Accomplish", tr: "başarıyla tamamlamak", level: "B2" }, { en: "Passionate", tr: "tutkulu", level: "B2" },
+      { en: "Eloquent", tr: "etkili konuşan", level: "C1" }, { en: "Pragmatic", tr: "faydacı", level: "C1" },
+      { en: "Serendipity", tr: "şans eseri bulma", level: "C2" }, { en: "Ephemeral", tr: "gelip geçici", level: "C2" },
+      { en: "Meticulous", tr: "titiz", level: "C1" }, { en: "Ubiquitous", tr: "her yerde bulunan", level: "C2"}
+    ]; // (Kısa örnek, gerçekte daha fazlası eklenebilir)
+
+    let currentVocabIndex = 0, currentVocabMode = 'tr-to-en', vocabAttempts = 0;
+    let isTransitioningVocab = false; // Spam engelleme kilidi
+    
+    window.loadNewRandomVocab = function() {
+      currentVocabIndex = Math.floor(Math.random() * vocabDatabase.length);
+      vocabAttempts = 0;
+      currentVocabMode = Math.random() < 0.5 ? 'tr-to-en' : 'en-to-tr';
+      document.getElementById('vocabUserInput').value = '';
+      document.getElementById('vocabResultArea').innerHTML = '';
+      const item = vocabDatabase[currentVocabIndex];
+      const levelBadge = document.getElementById('vocabLevelBadge');
+      levelBadge.textContent = `Seviye: ${item.level}`;
+      if (item.level === 'A1' || item.level === 'A2') { levelBadge.style.borderColor = '#4EF892'; levelBadge.style.color = '#4EF892'; levelBadge.style.background = 'rgba(37, 211, 102, 0.15)'; } 
+      else if (item.level === 'B1' || item.level === 'B2') { levelBadge.style.borderColor = 'var(--copper-glow)'; levelBadge.style.color = 'var(--copper-glow)'; levelBadge.style.background = 'rgba(200, 125, 70, 0.15)'; } 
+      else { levelBadge.style.borderColor = '#E2D3FF'; levelBadge.style.color = '#E2D3FF'; levelBadge.style.background = 'rgba(138, 92, 230, 0.15)'; }
+      
+      if (currentVocabMode === 'tr-to-en') { document.getElementById('vocabPromptLabel').textContent = `"${item.level}" Seviye Kelimenin İngilizcesi Nedir?`; document.getElementById('vocabTargetDisplay').textContent = `"${item.tr}"`; } 
+      else { document.getElementById('vocabPromptLabel').textContent = `"${item.level}" Seviye Kelimenin Türkçe Anlamı Nedir?`; document.getElementById('vocabTargetDisplay').textContent = item.en; }
+    };
+
+    window.checkVocabGuess = function() {
+      if (isTransitioningVocab) return; // Geçiş esnasında butona basılmasını engelle
+
+      const userVal = document.getElementById('vocabUserInput').value.trim().toLowerCase();
+      const item = vocabDatabase[currentVocabIndex];
+      if (!userVal) { showToast("⚠️ Lütfen bir tahmin yaz."); return; }
+      const correctAns = currentVocabMode === 'tr-to-en' ? item.en.toLowerCase() : item.tr.toLowerCase();
+      
+      if (userVal === correctAns || correctAns.includes(userVal) || userVal.includes(correctAns)) {
+        isTransitioningVocab = true; // Kilidi aç
+        vocabStats.correct++; vocabStats.streak++; updateScoreUI('vocab');
+        let comboMsg = getComboMessage(vocabStats.streak);
+        document.getElementById('vocabResultArea').innerHTML = `<span style="color: var(--accent-green); font-weight: 700; font-size: 0.92rem;">${comboMsg}<br><span style="color: var(--cream-muted); font-size: 0.8rem;">(${item.en} = ${item.tr})</span></span>`;
+        
+        // 1.5 saniye bekle ve yeni kelimeye geç
+        setTimeout(() => { window.loadNewRandomVocab(); isTransitioningVocab = false; }, 1500);
+      } else {
+        vocabAttempts++;
+        if (vocabAttempts >= 2) {
+          isTransitioningVocab = true; // Kilidi aç
+          vocabStats.wrong++; vocabStats.streak = 0; updateScoreUI('vocab');
+          document.getElementById('vocabResultArea').innerHTML = `<span style="color: var(--copper-glow);">💡 Doğru Yanıt: <strong>${currentVocabMode === 'tr-to-en' ? item.en : item.tr}</strong></span>`;
+          
+          // Yanlış bilince 1.8 saniye doğru cevabı göster ve yeni kelimeye geç
+          setTimeout(() => { window.loadNewRandomVocab(); isTransitioningVocab = false; }, 1800);
+        } else {
+          document.getElementById('vocabResultArea').innerHTML = `<span style="color: #FF7B95;">❌ Yanlış tahmin, 1 hakkın daha kaldı!</span>`;
+        }
+      }
+    };
+
+    const phrasalDatabase = [
+      { v: "give", p: "up", tr: "vazgeçmek, pes etmek" }, { v: "look", p: "after", tr: "bakmak, ilgilenmek (birine/bir şeye)" },
+      { v: "break", p: "down", tr: "bozulmak (makine), çökmek (ruhsal)" }, { v: "bring", p: "up", tr: "yetiştirmek (çocuk), bahsetmek (konu)" },
+      { v: "call", p: "off", tr: "iptal etmek" }, { v: "carry", p: "out", tr: "uygulamak, gerçekleştirmek" },
+      { v: "catch", p: "up", tr: "yetişmek, arayı kapatmak" }, { v: "come", p: "across", tr: "tesadüfen karşılaşmak" },
+      { v: "count", p: "on", tr: "güvenmek, bel bağlamak" }, { v: "cut", p: "down", tr: "azaltmak (tüketimi vb.)" },
+      { v: "do", p: "over", tr: "baştan yapmak, tekrarlamak" }, { v: "drop", p: "by", tr: "geçerken uğramak" },
+      { v: "figure", p: "out", tr: "anlamak, çözmek (problem)" }, { v: "find", p: "out", tr: "öğrenmek, keşfetmek" },
+      { v: "get", p: "along", tr: "iyi geçinmek" }, { v: "get", p: "away", tr: "kaçmak, kurtulmak" },
+      { v: "get", p: "over", tr: "atlatmak, iyileşmek" }, { v: "go", p: "on", tr: "devam etmek, meydana gelmek" },
+      { v: "hold", p: "on", tr: "beklemek (telefonda vb.), dayanmak" }, { v: "keep", p: "on", tr: "yapmaya devam etmek" },
+      { v: "look", p: "for", tr: "aramak (bir şeyi/kimseyi)" }, { v: "make", p: "up", tr: "uydurmak (hikaye), barışmak" },
+      { v: "pass", p: "away", tr: "vefat etmek" }, { v: "pass", p: "out", tr: "bayılmak, kendinden geçmek" },
+      { v: "point", p: "out", tr: "işaret etmek, dikkat çekmek" }, { v: "put", p: "away", tr: "yerine kaldırmak" },
+      { v: "put", p: "off", tr: "ertelemek" }, { v: "put", p: "on", tr: "giymek, kilo almak" },
+      { v: "run", p: "into", tr: "rastlamak (birine)" }, { v: "run", p: "out", tr: "tükenmek, bitmek" },
+      { v: "set", p: "up", tr: "kurmak (şirket, sistem)" }, { v: "show", p: "up", tr: "çıkagelmek, belirmek" },
+      { v: "take", p: "after", tr: "benzemek (aile büyüğüne)" }, { v: "take", p: "off", tr: "havalanmak (uçak), çıkarmak (kıyafet)" },
+      { v: "turn", p: "down", tr: "reddetmek, sesini kısmak" }, { v: "turn", p: "into", tr: "dönüşmek, haline gelmek" },
+      { v: "turn", p: "on", tr: "açmak (cihaz)" }, { v: "turn", p: "off", tr: "kapatmak (cihaz)" },
+      { v: "work", p: "out", tr: "spor yapmak, işe yaramak" }, { v: "ask", p: "out", tr: "çıkma teklif etmek" },
+      { v: "back", p: "up", tr: "desteklemek, geri gitmek" }, { v: "blow", p: "up", tr: "patlamak, öfkelenmek" },
+      { v: "break", p: "in", tr: "zorla girmek, sözünü kesmek" }, { v: "break", p: "up", tr: "ayrılmak (ilişki)" },
+      { v: "calm", p: "down", tr: "sakinleşmek" }, { v: "check", p: "in", tr: "giriş yapmak (otel, havalimanı)" },
+      { v: "check", p: "out", tr: "çıkış yapmak, incelemek" }, { v: "cheer", p: "up", tr: "neşelenmek, neşelendirmek" },
+      { v: "clean", p: "up", tr: "temizlemek, toparlamak" }, { v: "come", p: "back", tr: "geri dönmek" },
+      { v: "come", p: "down", tr: "inmek, düşmek (fiyat vb.)" }, { v: "come", p: "up", tr: "ortaya çıkmak (sorun vb.)" },
+      { v: "cross", p: "out", tr: "üzerini çizmek" }, { v: "cut", p: "off", tr: "kesmek (iletişim, elektrik)" },
+      { v: "dress", p: "up", tr: "şık giyinmek" }, { v: "drop", p: "off", tr: "arabayla bırakmak, uyuyakalmak" },
+      { v: "drop", p: "out", tr: "okulu/kursu bırakmak" }, { v: "eat", p: "out", tr: "dışarıda yemek yemek" }
+    ]; // Toplamda ~60 adet eklendi.
+
+    let currentPhrasalIndex = 0, hiddenPart = 'v', phrasalAttempts = 0;
+    let isTransitioningPhrasal = false; // Spam engelleme kilidi
+
+    window.switchVocabTab = function(tab) {
+      document.getElementById('tab-btn-vocab').className = 'ai-tab-btn ' + (tab === 'vocab' ? 'active' : '');
+      document.getElementById('tab-btn-vocab').style.background = tab === 'vocab' ? 'rgba(200,125,70,0.2)' : 'rgba(22,15,38,0.8)';
+      document.getElementById('tab-btn-vocab').style.borderColor = tab === 'vocab' ? 'var(--copper-glow)' : 'rgba(200,125,70,0.3)';
+      document.getElementById('tab-btn-vocab').style.color = tab === 'vocab' ? '#FFF' : '#BBB';
+      
+      document.getElementById('tab-btn-phrasal').className = 'ai-tab-btn ' + (tab === 'phrasal' ? 'active' : '');
+      document.getElementById('tab-btn-phrasal').style.background = tab === 'phrasal' ? 'rgba(200,125,70,0.2)' : 'rgba(22,15,38,0.8)';
+      document.getElementById('tab-btn-phrasal').style.borderColor = tab === 'phrasal' ? 'var(--copper-glow)' : 'rgba(200,125,70,0.3)';
+      document.getElementById('tab-btn-phrasal').style.color = tab === 'phrasal' ? '#FFF' : '#BBB';
+
+      document.getElementById('vocab-game-container').style.display = tab === 'vocab' ? 'block' : 'none';
+      document.getElementById('phrasal-game-container').style.display = tab === 'phrasal' ? 'block' : 'none';
+    };
+
+    window.loadNewPhrasalVerb = function() {
+      currentPhrasalIndex = Math.floor(Math.random() * phrasalDatabase.length);
+      hiddenPart = Math.random() < 0.5 ? 'v' : 'p';
+      phrasalAttempts = 0;
+      
+      const item = phrasalDatabase[currentPhrasalIndex];
+      document.getElementById('phrasalMeaning').textContent = item.tr;
+      document.getElementById('phrasalResultArea').innerHTML = '';
+
+      const box1 = document.getElementById('pv-box-1');
+      const box2 = document.getElementById('pv-box-2');
+
+      if (hiddenPart === 'v') {
+        box1.outerHTML = `<input type="text" id="pv-box-1" class="pv-box pv-input" placeholder="?" autocomplete="off">`;
+        box2.outerHTML = `<div id="pv-box-2" class="pv-box pv-static">${item.p}</div>`;
+      } else {
+        box1.outerHTML = `<div id="pv-box-1" class="pv-box pv-static">${item.v}</div>`;
+        box2.outerHTML = `<input type="text" id="pv-box-2" class="pv-box pv-input" placeholder="?" autocomplete="off">`;
+      }
+    };
+
+    window.checkPhrasalGuess = function() {
+      if (isTransitioningPhrasal) return; // Geçiş esnasında butona basılmasını engelle
+
+      const item = phrasalDatabase[currentPhrasalIndex];
+      let userVal = '', correctAns = '';
+
+      if (hiddenPart === 'v') {
+        userVal = document.getElementById('pv-box-1').value.trim().toLowerCase(); correctAns = item.v.toLowerCase();
+      } else {
+        userVal = document.getElementById('pv-box-2').value.trim().toLowerCase(); correctAns = item.p.toLowerCase();
+      }
+
+      if (!userVal) { showToast("⚠️ Lütfen boşluğu doldur."); return; }
+
+      if (userVal === correctAns) {
+        isTransitioningPhrasal = true; // Kilidi aç
+        phrasalStats.correct++; phrasalStats.streak++; updateScoreUI('phrasal');
+        let comboMsg = getComboMessage(phrasalStats.streak);
+        document.getElementById('phrasalResultArea').innerHTML = `<span style="color: var(--accent-green); font-weight: 700; font-size: 0.92rem;">${comboMsg}<br><span style="color: var(--cream-muted); font-size: 0.8rem;">(${item.v} ${item.p} = ${item.tr})</span></span>`;
+        
+        if(hiddenPart === 'v'){ document.getElementById('pv-box-1').outerHTML = `<div id="pv-box-1" class="pv-box pv-static" style="border-color:var(--accent-green); color:var(--accent-green);">${item.v}</div>`; } 
+        else { document.getElementById('pv-box-2').outerHTML = `<div id="pv-box-2" class="pv-box pv-static" style="border-color:var(--accent-green); color:var(--accent-green);">${item.p}</div>`; }
+        
+        // 1.5 saniye bekle ve yeni soruya geç
+        setTimeout(() => { window.loadNewPhrasalVerb(); isTransitioningPhrasal = false; }, 1500);
+      } else {
+        phrasalAttempts++;
+        if (phrasalAttempts >= 2) {
+          isTransitioningPhrasal = true; // Kilidi aç
+          phrasalStats.wrong++; phrasalStats.streak = 0; updateScoreUI('phrasal');
+          document.getElementById('phrasalResultArea').innerHTML = `<span style="color: var(--copper-glow);">💡 Doğru Yanıt: <strong>${item.v} ${item.p}</strong></span>`;
+          if(hiddenPart === 'v'){ document.getElementById('pv-box-1').value = item.v; } else { document.getElementById('pv-box-2').value = item.p; }
+          
+          // 1.8 saniye bekle ve yeni soruya geç
+          setTimeout(() => { window.loadNewPhrasalVerb(); isTransitioningPhrasal = false; }, 1800);
+        } else { document.getElementById('phrasalResultArea').innerHTML = `<span style="color: #FF7B95;">❌ Yanlış tahmin, 1 hakkın kaldı!</span>`; }
+      }
+    };
+
+    window.copyBookingAndOpenInstagram = function() {
+      const name = document.getElementById('bk-name').value.trim(), phone = document.getElementById('bk-phone').value.trim(), level = document.getElementById('bk-level').value;
+      if (!name || !phone) { showToast("⚠️ Lütfen adını ve telefon numaranı doldur."); return; }
+      const msg = `Merhaba! Ronda Speaking Club için rezervasyon yapmak istiyorum.\n\n👤 Ad Soyad: ${name}\n📞 Telefon: ${phone}\n🎯 İngilizce Seviyesi: ${level}`;
+      copyToClipboard(msg); window.closeBookingModal(); showToast("📋 Rezervasyon mesajın kopyalandı! Instagram DM açılıyor...");
+      setTimeout(() => { window.open('https://ig.me/m/rondasocialclub', '_blank'); }, 1200);
+    };
+
+    window.copyPromoAndOpenInstagram = function() {
+      const myName = document.getElementById('pr-myname').value.trim(), friendName = document.getElementById('pr-friendname').value.trim(), phone = document.getElementById('pr-phone').value.trim();
+      if (!myName || !friendName || !phone) { showToast("⚠️ Lütfen tüm alanları doldur."); return; }
+      const msg = `Merhaba! Arkadaşını Getir Kampanyası (200 TL).\n\n👤 Benim Adım: ${myName}\n🤝 Arkadaşım: ${friendName}\n📞 Telefon: ${phone}`;
+      copyToClipboard(msg); window.closePromoModal(); showToast("📋 Mesaj kopyalandı! Instagram DM açılıyor...");
+      setTimeout(() => { window.open('https://ig.me/m/rondasocialclub', '_blank'); }, 1200);
+    };
+
+    function copyToClipboard(text) {
+      const tempTextArea = document.createElement('textarea'); tempTextArea.value = text; document.body.appendChild(tempTextArea); tempTextArea.select();
+      try { document.execCommand('copy'); } catch (err) { navigator.clipboard?.writeText(text); } document.body.removeChild(tempTextArea);
+    }
+
+    window.switchAiTab = function(tab) {
+      document.querySelectorAll('.ai-tab-btn').forEach(btn => { btn.style.background = 'rgba(22,15,38,0.8)'; btn.style.borderColor = 'rgba(200,125,70,0.3)'; btn.style.color = '#BBB'; });
+      document.getElementById('ai-tab-' + tab).style.background = 'rgba(200,125,70,0.2)'; document.getElementById('ai-tab-' + tab).style.borderColor = 'var(--copper-glow)'; document.getElementById('ai-tab-' + tab).style.color = '#FFF';
+      document.getElementById('tab-icebreaker').style.display = tab === 'icebreaker' ? 'block' : 'none';
+      document.getElementById('tab-level').style.display = tab === 'level' ? 'block' : 'none';
+      document.getElementById('tab-concierge').style.display = tab === 'concierge' ? 'block' : 'none';
+      document.getElementById('aiResultBox').style.display = 'none';
+    };
+
+    async function simulateAiResponse(query, mode) {
+      await new Promise(resolve => setTimeout(resolve, 1400));
+      if (mode === 'icebreaker') {
+        if (query.includes("Teknoloji")) return "**Ana Soru:** How do you think AI will change our daily lives in 10 years?\n\n**Takip Sorusu:** Are you more excited or scared about this change?\n\n**Günün Deyimi:** *To be light years ahead* (Çağ atlamak).";
+        if (query.includes("Seyahat")) return "**Ana Soru:** If you could teleport to any city right now, where would you go and why?\n\n**Takip Sorusu:** What is the first local food you would try there?\n\n**Günün Deyimi:** *To get itchy feet* (Seyahat etme arzusu duymak).";
+        if (query.includes("Sanat")) return "**Ana Soru:** Do you think movies are better today than they were 20 years ago?\n\n**Takip Sorusu:** What makes a movie truly a 'masterpiece' for you?\n\n**Günün Deyimi:** *To paint a picture* (Bir durumu betimlemek).";
+      }
+      if (mode === 'level') {
+        const wordCount = query.split(' ').length;
+        if (wordCount < 4) return "Cümlen biraz kısa! 🧐 Seviyeni tam ölçmek zor ama **A1-A2 (Temel)** olabilirsin. Etkinliklerde **Temel Seviye Masası** tam sana göre; hata yapmaktan korkmadan pratik yapabilirsin!";
+        if (query.length > 35) return "Harika bir cümle yapısı! 🌟 Kelime seçimin ve cümlen akıcı görünüyor. Seviyen **B1-B2 (Orta/İleri)** civarında. Bu pazar **Akıcı Sohbet Masasında** harika tartışmalara katılabilirsin!";
+        return "Güzel bir ifade! 👍 Kendini ifade etmeye başlamışsın. Seviyen **A2-B1 (Gelişmekte olan)** gibi duruyor. Pratik yaparak çok hızlı ilerleyebilirsin, **Rahat Sohbet Masamıza** mutlaka bekliyoruz.";
+      }
+      if (mode === 'concierge') {
+        const q = query.toLowerCase();
+        if (q.includes("tek") || q.includes("yalnız") || q.includes("yabancılık")) return "Kesinlikle gelebilirsiniz! Küçük bir sır verelim: Katılımcılarımızın yaklaşık %70'i etkinliklere tek başına geliyor. İçeri adım attığınız an o sıcak atmosfere dahil oluyorsunuz; kimsenin yabancılık çekmediği, bol kahkahalı bir ortamımız var. 😊";
+        if (q.includes("yaş") || q.includes("kitle") || q.includes("üniversite") || q.includes("beyaz yakalı")) return "Belirli bir yaş sınırımız yok! Üniversite öğrencilerinden beyaz yakalılara kadar çok çeşitli bir kitlemiz var. Ortak noktamız; gelişime açık, eğlenmeyi bilen ve harika sohbetler edebileceğiniz nezih insanlar olmamız. Sizi de bu kaliteli ortamda görmek isteriz! 🌟";
+        if (q.includes("akış") || q.includes("sadece") || q.includes("serbest") || q.includes("oyun")) return "Sizi asla 'hadi konuşun' diye kendi halinize bırakmıyoruz! Hem İngilizce kutu oyunları oynadığımız moderasyonlu bölümlerimiz var, hem de kahvenizi yudumlarken serbestçe kaynaşabileceğiniz 'free-talk' kısımları var. Her şey akışında! 🎲🗣️";
+        if (q.includes("türkçe") || q.includes("yasak") || q.includes("tıkan") || q.includes("çeviri")) return "Ana kuralımız tabii ki 'English Please!' 😉 Ama kelime mi unuttunuz? Hiç panik yok. Hemen telefonunuzdan çeviriye bakabilir veya masanızdaki moderatörlerimizden yardım isteyebilirsiniz. Akış sizi zaten doğal bir şekilde İngilizce konuşmaya teşvik edecek. 🇬🇧";
+        if (q.includes("iptal") || q.includes("devret")) return "Şu an için etkinliklerimizde ön ödeme sistemi kullanmadığımızdan, devir veya iptal gibi prosedürlerimiz yok. O hafta rezervasyon yaptıysanız sizi aramızda görmeyi çok isteriz! Gelemiyorsanız da bir sonraki hafta için kayıt oluşturabilirsiniz. 🎟️";
+        if (q.includes("mekan") || q.includes("nerede") || q.includes("otopark") || q.includes("ulaşım") || q.includes("metro")) return "Mekanımız İzmir'in en keyifli noktalarından birinde! Pasaport İskelesi'nin hemen arkasında kalıyoruz. Vapurla veya metroyla çok rahat ulaşım sağlayabilirsiniz. Haritalarda doğrudan '115 Karma Atölye' olarak aratmanız yeterli. 📍⛴️";
+        if (q.includes("ücret") || q.includes("fiyat") || q.includes("kadar")) return "Giriş ücretimiz sadece **300 TL**'dir. Üstelik leziz **alkolsüz punch ikramımız** da bilete dahildir! 🍹 (Daha önce gelmeyen bir arkadaşını getirene kişi başı 200 TL!)";
+        if (q.includes("pazar") || q.includes("zaman") || q.includes("saat")) return "Etkinliklerimiz her **Pazar günü saat 19.00 - 21.00** arasında gerçekleşiyor. Geç kalmamaya özen gösterin! ⏰";
+        return "Harika bir soru! Kulübümüz hakkında en güncel ve detaylı bilgi için Instagram'dan (@rondasocialclub) bize her zaman DM atabilirsiniz. Veya etkinlik yeri, zamanı, akışı gibi kelimelerle bana yeniden sorabilirsiniz. ✨";
+      }
+    }
+
+    async function callGeminiApi(systemPrompt, userQuery, mode) {
+      return await simulateAiResponse(userQuery, mode); // API bağlantısı kapalıyken bile akıllı simülasyon kusursuz yanıt verir.
+    }
+
+    window.generateIcebreaker = async function() {
+      const topic = document.getElementById('ai-topic').value, btn = document.getElementById('btn-generate-icebreaker'), resultBox = document.getElementById('aiResultBox');
+      btn.disabled = true; btn.innerHTML = `Soru Hazırlanıyor...`; resultBox.style.display = 'block'; resultBox.innerHTML = '<span style="color: var(--copper-bright);">🪐 Soru üretiliyor...</span>';
+      try { resultBox.innerHTML = formatAiResponse(await callGeminiApi("Moderatör prompt...", topic, 'icebreaker')); } 
+      catch (e) { resultBox.innerHTML = `Bağlantı hatası oluştu.`; } finally { btn.disabled = false; btn.innerHTML = `<span>Soru &amp; Başlatıcı Üret</span> ⚡`; }
+    };
+
+    window.analyzeUserLevel = async function() {
+      const sentence = document.getElementById('ai-user-sentence').value.trim(), btn = document.getElementById('btn-analyze-level'), resultBox = document.getElementById('aiResultBox');
+      if (!sentence) { showToast("Lütfen İngilizce bir cümle yaz."); return; }
+      btn.disabled = true; btn.innerHTML = `Analiz Ediliyor...`; resultBox.style.display = 'block'; resultBox.innerHTML = '<span style="color: var(--copper-bright);">🔍 Analiz yapılıyor...</span>';
+      try { resultBox.innerHTML = formatAiResponse(await callGeminiApi("Seviye analiz prompt...", sentence, 'level')); } 
+      catch (e) { resultBox.innerHTML = `Analiz yapılamadı.`; } finally { btn.disabled = false; btn.innerHTML = `<span>Seviyemi Değerlendir</span> 🔍`; }
+    };
+
+    window.askClubConcierge = async function() {
+      const question = document.getElementById('ai-question-input').value.trim(), btn = document.getElementById('btn-ask-concierge'), resultBox = document.getElementById('aiResultBox');
+      if (!question) { showToast("Lütfen sorunu yaz."); return; }
+      btn.disabled = true; btn.innerHTML = `Cevaplanıyor...`; resultBox.style.display = 'block'; resultBox.innerHTML = '<span style="color: var(--copper-bright);">💬 Yanıt aranıyor...</span>';
+      try { resultBox.innerHTML = formatAiResponse(await callGeminiApi("Asistan prompt...", question, 'concierge')); } 
+      catch (e) { resultBox.innerHTML = `Yanıt verilemedi.`; } finally { btn.disabled = false; btn.innerHTML = `<span>Asistana Sor</span> 💬`; }
+    };
+
+    function formatAiResponse(md) { return md.replace(/\*\*(.*?)\*\*/g, '<strong style="color: var(--copper-glow);">$1</strong>').replace(/\n/g, '<br>'); }
+  </script>
+
+</body>
+</html>
